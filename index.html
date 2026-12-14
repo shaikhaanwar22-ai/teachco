@@ -75,6 +75,15 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .ptag{display:inline-block;font-size:13px;font-weight:800;color:#fff;border-radius:999px;padding:3px 12px;margin-bottom:10px}
 .ptitle{font-size:clamp(24px,2.8vw,34px)}
 .pdesc{color:var(--mute);margin:12px 0 16px;max-width:52ch}
+.lgal{display:grid;gap:14px}
+.lmain{position:relative;aspect-ratio:148/210;max-width:380px;margin:0 auto;width:100%;border-radius:8px 14px 14px 8px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(30,43,74,.45);background:#FAF7F2}
+.lmain img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.lthumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.lthumbs button{width:58px;aspect-ratio:148/210;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:none;opacity:.7}
+.lthumbs button[aria-pressed=true]{border-color:#1E2B4A;opacity:1}
+.lthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:600px){.lthumbs{gap:6px}.lthumbs button{width:46px}}
+.lcap{text-align:center;font-weight:800;font-size:14.5px;color:#7FA38F}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .pills span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:800;font-size:14.5px}
 .order{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 24px;min-height:48px;font-size:17px}
@@ -293,6 +302,35 @@ footer small{opacity:.85}
   </div>
 </div></section>
 
+<section class="band" id="leader"><div class="wrap">
+  <div class="pgrid" style="--c:#1E2B4A">
+    <div class="viewer lgal">
+      <div class="lmain"><img id="lImg" alt="" draggable="false"></div>
+      <div class="lcap" id="lCap"></div>
+      <div class="lthumbs" id="lThumbs"></div>
+    </div>
+    <div>
+      <span class="ptag" style="background:#1E2B4A" data-t="lTag"></span>
+      <h3 class="ptitle" data-t="lName"></h3>
+      <p class="pdesc" data-t="lDesc"></p>
+      <div class="pills" id="lPills"></div>
+      <div class="opts" data-p="l">
+        <div class="og"><b data-t="oLang"></b><div class="ch" data-k="lang">
+          <button data-v="ar" aria-pressed="true"><strong><i></i><span>عربي</span></strong><small data-t="oAr"></small></button>
+          <button data-v="en" aria-pressed="false"><strong><i></i><span>English</span></strong><small data-t="oEn"></small></button>
+        </div></div>
+        <div class="og"><b data-t="oFmt"></b><div class="ch" data-k="fmt">
+          <button data-v="pdf" aria-pressed="true"><strong><i></i><span data-t="oPdf"></span></strong><small data-t="oPdfDL"></small></button>
+          <button data-v="print" aria-pressed="false" style="position:relative"><em class="pre">طلب مسبق</em><strong><i></i><span data-t="oPrint"></span></strong><small data-t="oPrintDL"></small></button>
+        </div></div>
+        <div class="sum"><b data-t="oSum"></b><span class="s-lang"></span><span class="s-fmt"></span><span class="s-size"></span></div>
+      </div>
+      <a class="order dm go" data-p="l" href="#" style="background:#1E2B4A"><svg class="igi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-t="orderItL"></span></a>
+      <div class="copied" data-cp="l"></div>
+    </div>
+  </div>
+</div></section>
+
 <section class="band" id="order"><div class="wrap">
   <div class="head"><h2 data-t="ordT"></h2><p data-t="ordP"></p></div>
   <div class="steps">
@@ -338,17 +376,23 @@ const T = {nProducts:"المنتجات",nOrder:"طريقة الطلب",nAbout:"�
  oPrint:"نسخة مطبوعة A5",oPrintD:"احجز نسختك المطبوعة الحين بالطلب المسبق، وتوصلك أول ما تجهز.",oPrintCT:"بطاقات مطبوعة",oPrintC:"احجز بطاقاتك المطبوعة الحين بالطلب المسبق، وتوصلك أول ما تجهز.",
  oSize:"مقاس الطباعة",oA5:"صغيرة وخفيفة، سهلة الحمل في الشنطة.",oA4:"مساحة أكبر للكتابة، مناسبة للمكتب.",
  oSum:"طلبك:",ar:"عربي",en:"English",pdf:"رقمية تفاعلية",print:"مطبوعة – طلب مسبق",jn:"مذكرة المعلّم – الفصل الثاني",cn:"البطاقات التحفيزية (60 بطاقة)",
+ lTag:"جديد · للقائدات",lName:"مذكرة القائدة التربوية – Lead & Inspire Journal",
+ lDesc:"مذكرة رقمية تفاعلية للمعلمة الأولى والمنسقة، تجمع كل ما تحتاجينه لقيادة قسمك: ملف القسم وخطته، صفحة كاملة لكل اجتماع (القسم، التحسين، وغيرها)، متابعة معلمات القسم، الزيارات الصفية، المنهج والنتائج، التنمية المهنية والتقرير الشهري، مع كل ما في مذكرة المعلم من تقويم ومناسبات ومهام يومية.",
+ lPills:["113 صفحة","ملف القسم والاجتماعات","متابعة وتقارير شهرية","عربي أو English"],orderItL:"اطلبيها عبر الدايركت",
+ oPdfDL:"توصلك على الدايركت أو الإيميل، وتستخدمينها من الجوال أو الآيباد.",oPrintDL:"احجزي نسختك المطبوعة الحين بالطلب المسبق، وتوصلك أول ما تجهز.",
+ lPages:{ar:["الغلاف","ملف القسم","افتتاحية الشهر","محضر اجتماع","متابعة معلمات القسم","التقرير الشهري"],en:["Cover","Department profile","Month opener","Meeting minutes","Team follow-up","Monthly report"]},
+ ln:"مذكرة القائدة التربوية",
  msg:(n,d)=>`مرحبًا Teach & Co.، أبي أطلب: ${n} – ${d}`,copied:"إذا ما ظهرت تفاصيل طلبك في المحادثة، الصقها، نسخناها لك."};
 const PN={en:["Cover","Year at a glance","Month opener","Monthly calendar","Daily to-do","Class visit planner","Monthly stickers","Back cover"]};
 const VC=["blue","pink","mint","yellow","lav"], N=8, $=id=>document.getElementById(id);
-const ST={j:{lang:"ar",fmt:"pdf",size:"A5"},c:{lang:"ar",fmt:"pdf"}};
+const ST={j:{lang:"ar",fmt:"pdf",size:"A5"},c:{lang:"ar",fmt:"pdf"},l:{lang:"ar",fmt:"pdf"}};
 let idx=0, busy=false;
 const book=$("book"),pg=$("pg"),peek=$("peek"),tap=$("tap");
 const src=n=>`v3/${ST.j.lang}/p${n}.jpg`;
 
 document.querySelectorAll("[data-t]").forEach(e=>{const v=T[e.dataset.t]; if(typeof v==="string") e.textContent=v});
 const fill=(id,arr,style)=>{const el=$(id); el.innerHTML=arr.map((_,i)=>`<span${style?` style="--c:var(--${VC[i]})"`:""}></span>`).join(""); [...el.children].forEach((s,i)=>s.textContent=arr[i])};
-fill("jPills",T.jPills); fill("cPills",T.cPills); fill("vals",T.vals,true);
+fill("jPills",T.jPills); fill("lPills",T.lPills); fill("cPills",T.cPills); fill("vals",T.vals,true);
 document.querySelectorAll("#home-fan img, .fan .x-card").forEach(i=>i.src=`v3/ar/card${i.dataset.n}.png`);
 document.querySelectorAll(".fan .x-cover").forEach(i=>i.src=`v3/ar/cover.jpg`);
 book.setAttribute("aria-label",T.tap);
@@ -401,20 +445,25 @@ function renderOpts(){
 }
 document.querySelectorAll(".opts .ch button").forEach(b=>b.addEventListener("click",()=>{
   const p=b.closest(".opts").dataset.p, k=b.closest(".ch").dataset.k, was=ST[p][k]; ST[p][k]=b.dataset.v; renderOpts();
-  if(k==="lang"&&was!==b.dataset.v){ if(p==="j"){ idx=0; show(0) } else cardsLang(); }
+  if(k==="lang"&&was!==b.dataset.v){ if(p==="j"){ idx=0; show(0) } else if(p==="l"){ lShow(0) } else cardsLang(); }
   document.querySelector(`.copied[data-cp="${p}"]`).textContent="";
 }));
 document.querySelectorAll("a.go").forEach(a=>a.addEventListener("click",()=>{
   const p=a.dataset.p, st=ST[p];
   const parts=[T[st.lang],T[st.fmt]]; if(p==="j"&&st.fmt==="print") parts.push(st.size);
-  const text=T.msg(p==="j"?T.jn:T.cn, parts.join(" · "));
+  const text=T.msg(p==="j"?T.jn:p==="l"?T.ln:T.cn, parts.join(" · "));
   a.href=DM+"?text="+encodeURIComponent(text);
   const out=document.querySelector(`.copied[data-cp="${p}"]`);
   try{ navigator.clipboard.writeText(text).then(()=>{out.textContent=T.copied},()=>{out.textContent=text}); }catch(e){ out.textContent=text; }
 }));
 document.querySelectorAll("a.dm").forEach(a=>{a.href=DM;a.target="_blank";a.rel="noopener"});
 document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
-renderOpts(); cardsLang(); show(0);
+let li=0;
+function lShow(i){li=i;const l=ST.l.lang;$("lImg").src=`v3/leader/${l}/p${i+1}.jpg`;$("lCap").textContent=T.lPages[l][i];
+  const th=$("lThumbs"); if(th.dataset.l!==l){th.dataset.l=l;th.innerHTML=T.lPages[l].map((n,k)=>`<button aria-label="${n}"><img src="v3/leader/${l}/p${k+1}.jpg" alt="" draggable="false"></button>`).join("");[...th.children].forEach((b,k)=>b.addEventListener("click",()=>lShow(k)))}
+  [...th.children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));}
+$("lImg").addEventListener("click",()=>lShow((li+1)%6));
+renderOpts(); cardsLang(); show(0); lShow(0);
 }
 </script>
 </body>
